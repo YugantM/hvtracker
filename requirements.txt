@@ -1,11 +1,11 @@
 requests==2.34.2
 jinja2==3.1.6
 python-dotenv==1.2.4
-fastapi==0.143.0
-uvicorn[standard]==0.54.0
-python-multipart==0.0.32
-psycopg[binary]==3.3.6
-boto3==1.43.111
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+psycopg[binary]==3.3.9
+boto3==1.44.13
 apscheduler==3.11.3
 mcp==2.3.0
 Pillow>=12.3.0
