@@ -29,6 +29,7 @@ SAMPLES = [
     "methodology/index.html",
     "blog/index.html",
     "roadmap/index.html",
+    "about/index.html",
     "badges/index.html",
     "ecosystem/index.html",
     "ecosystem/anthropic/index.html",

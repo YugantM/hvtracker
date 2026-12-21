@@ -9401,6 +9401,7 @@ def main() -> None:
         ("https://hvtracker.net/badges/", "0.6", "weekly"),
         ("https://hvtracker.net/adopters/", "0.6", "weekly"),
         ("https://hvtracker.net/roadmap/", "0.5", "weekly"),
+        ("https://hvtracker.net/about/", "0.6", "monthly"),
         ("https://hvtracker.net/spec/", "0.4", "monthly"),
     ]
     for spec in _ALL_SPECS:
@@ -9818,6 +9819,15 @@ Connect any MCP client to https://hvtracker.net/mcp (Model Context Protocol, Str
     with open(os.path.join(roadmap_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(roadmap_html)
     print("Built roadmap/index.html (public roadmap).")
+
+    # Build /about/ — who runs HVTracker, how scores are made, independence,
+    # corrections, citation (core-update recovery, Dec 2026: the site answered
+    # "is X safe?" on 1,400+ pages with no page saying who stands behind it).
+    about_dir = os.path.join(script_dir, "about")
+    os.makedirs(about_dir, exist_ok=True)
+    with open(os.path.join(about_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(env.get_template("about.html.j2").render(total=len(rows), updated=now_str))
+    print("Built about/index.html.")
 
     # Build /spec/ pages
     from specs import ALL_SPECS

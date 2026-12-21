@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include "_head_icons.html.j2" %}
+  <meta name="google-site-verification" content="s2YUWbGP7cJsI6HUCKRX9YCtbVJVyA1Q1_jsNWj1RHc">
+  <meta name="description" content="Who runs HVTracker, how its trust scores are made, what they do and don't mean, and how to correct, cite or reuse the data.">
+  <title>About HVTracker — Who Runs It and How Trust Scores Are Made</title>
+  <link rel="canonical" href="https://hvtracker.net/about/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About HVTracker">
+  <meta property="og:description" content="An independent public registry that scores open-source AI agent software on public, checkable evidence. Who runs it, how scores are made, and how to correct or reuse them.">
+  <meta property="og:url" content="https://hvtracker.net/about/">
+  <meta property="og:image" content="https://hvtracker.net/og-v2.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About HVTracker">
+  <meta name="twitter:description" content="An independent public registry that scores open-source AI agent software on public, checkable evidence.">
+  <meta name="twitter:image" content="https://hvtracker.net/og-v2.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://hvtracker.net/about/",
+    "name": "About HVTracker",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "HVTracker",
+      "url": "https://hvtracker.net/",
+      "logo": "https://hvtracker.net/apple-touch-icon.png",
+      "sameAs": ["https://github.com/YugantM/hvtracker"],
+      "description": "An independent public registry that scores open-source AI agent projects, MCP servers and agent skills on public, checkable evidence."
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "HVTracker", "item": "https://hvtracker.net/" },
+      { "@type": "ListItem", "position": 2, "name": "About" }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/static/site.css?v={{ css_hash }}">
+  <style>
+    :root {
+      --font-mono: "JetBrains Mono", "Fira Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    body { line-height: 1.7; }
+    a { color: var(--ink); }
+    .page { padding: 24px 20px 48px; }
+    .logo span { color: var(--lobster); }
+    .tagline { font-size: 12px; color: var(--muted); }
+
+    .content { max-width: 780px; margin: 0 auto; padding: 28px 0 0; }
+
+    .doc-title { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; line-height: 1.14; }
+    .doc-lede { font-size: 16px; color: var(--ink); margin-bottom: 38px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+
+    section { margin-bottom: 40px; }
+    h2 { font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lobster); margin-bottom: 14px; }
+    p { margin-bottom: 14px; }
+
+    .stage { padding: 18px 20px; border-top: 2px solid var(--line-strong); background: var(--paper-2); margin-bottom: 14px; }
+    .stage-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .stage-tag { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 999px; font-weight: 700; }
+    .stage-tag.shipped { background: var(--moss-soft); color: var(--moss); }
+    .stage-tag.building { background: var(--lobster-soft); color: var(--lobster); }
+    .stage-tag.next { background: var(--blue-soft); color: var(--lobster); }
+    .stage-tag.later { background: rgba(111, 102, 93, 0.10); color: var(--muted); }
+    .stage-title { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--ink); }
+    .stage p { margin-bottom: 8px; font-size: 15px; }
+    .stage ul { padding-left: 1.2em; margin: 8px 0 4px; }
+    .stage li { margin-bottom: 4px; font-size: 13.5px; color: var(--muted); }
+    .stage li strong { color: var(--ink); }
+
+    footer { max-width: 780px; margin: 48px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.7; }
+    footer .footer-links { font-family: var(--font-mono); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; }
+    footer .footer-links a { color: var(--ink); }
+    footer .footer-links a:hover { color: var(--lobster); text-decoration: none; }
+    footer .disclaimer { font-size: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 640px) {
+      .doc-title { font-size: 24px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <!-- opt out: localStorage.setItem('hvt_notrack','1') -->
+  <script>
+    (function(){var host=window.location.hostname||"";if(/^(localhost|127(?:\.\d{1,3}){3}|0(?:\.\d{1,3}){3}|::1)$/i.test(host)){window["ga-disable-G-TZ8921LR0K"]=true;return}try{if(localStorage.getItem("hvt_notrack")==="1"){window["ga-disable-G-TZ8921LR0K"]=true;return}}catch(_){}
+    var ua=navigator.userAgent||"";if(navigator.webdriver||/HeadlessChrome|Puppeteer|Playwright|Claude\/[\d.]+.*Electron\/|bot|crawl|spider|curl|wget|python-requests/i.test(ua)){window["ga-disable-G-TZ8921LR0K"]=true}
+    if(screen.width===innerWidth&&screen.height===innerHeight&&navigator.maxTouchPoints===0&&/Chrome\//.test(ua)&&!navigator.brave&&!matchMedia("(display-mode: fullscreen)").matches){window["ga-disable-G-TZ8921LR0K"]=true}
+    if(screen.width===1280&&screen.height===720){window["ga-disable-G-TZ8921LR0K"]=true}if(location.hostname!=="hvtracker.net"){window["ga-disable-G-TZ8921LR0K"]=true}})();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZ8921LR0K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TZ8921LR0K');
+  </script>
+  <script defer src="/analytics.js"></script>
+</head>
+<body data-page-type="about">
+  {% include "_site_header.html.j2" %}
+  <main class="page" id="main">
+    <article class="content">
+      <h1 class="doc-title">About HVTracker</h1>
+      <p class="doc-lede">HVTracker is an independent public registry of AI agent software. It scores {{ "{:,}".format(total) }} open-source agent projects, MCP servers and agent skills on evidence anyone can check: how each one is built, signed, released and maintained. Every score links to the evidence behind it.</p>
+
+      <section>
+        <h2>Who runs it</h2>
+        <p>HVTracker is built and maintained by an independent developer as an open project. The code that collects the data, computes the scores and renders this site is public on <a href="https://github.com/YugantM/hvtracker" target="_blank" rel="noopener">GitHub</a> under the MIT license.</p>
+        <p>HVTracker isn't affiliated with, funded by or paid by any project, vendor or registry it covers. There are no paid listings, no sponsored ranks and no paid tier. A project can't buy a better score; it can only publish better evidence.</p>
+      </section>
+
+      <section>
+        <h2>How a score is made</h2>
+        <p>Each project's HVTrust score (0–100, with an evidence grade A–D) is computed from public signals: its repository on GitHub, its <a href="https://securityscorecards.dev/" target="_blank" rel="noopener">OpenSSF Scorecard</a> results, build provenance and signing, license and documentation, the packages it publishes, published security advisories, maintenance activity and adoption. A project with more checkable evidence can score higher; one with little gets a lower confidence, not a guess.</p>
+        <p>Data refreshes every 4 hours, and a dated snapshot of the whole registry is kept every day, so a score's history is public too. The full method, with every weight and threshold, is on the <a href="/methodology/">methodology page</a>; formal definitions are in the <a href="/spec/">specifications</a>. Changes to the method are versioned and recorded in the <a href="/changelog/">changelog</a>, never applied silently.</p>
+      </section>
+
+      <section>
+        <h2>What a score is, and isn't</h2>
+        <p>A score says how much of a project's trustworthiness can be verified from public evidence, and what that evidence shows. It isn't a security audit, a certification or a guarantee: HVTracker reads what a project publishes and doesn't review its code by hand or run it. A low score often means "unverified", not "unsafe". Read the evidence on the profile before deciding.</p>
+      </section>
+
+      <section>
+        <h2>Corrections</h2>
+        <p>If a profile gets your project wrong, <a href="/correct/">request a correction</a> or <a href="https://github.com/YugantM/hvtracker/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>. Corrections fix data, not the method: if the method treats a kind of project unfairly, say so in an issue and it will be discussed in public.</p>
+      </section>
+
+      <section>
+        <h2>Research, data and citation</h2>
+        <p>HVTracker publishes original research on the agent ecosystem, such as the monthly <a href="/blog/state-of-public-a2a-agents-2026-11/">State of Public A2A Agents</a> census and <a href="/blog/who-ships-your-mcp-servers/">who ships the servers in the MCP registry</a>, each with its data and method. The registry itself is open: the <a href="/data/">data API</a> and JSON feeds are free to use under CC BY 4.0, and quarterly dataset exports carry their own DOIs. To cite HVTracker, see the repository's <a href="https://github.com/YugantM/hvtracker/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Questions, corrections and feedback go to <a href="https://github.com/YugantM/hvtracker/issues" target="_blank" rel="noopener">GitHub issues</a>, where answers stay public.</p>
+      </section>
+    </article>
+
+    <footer>
+      <a href="/about/">About</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/methodology/">Methodology</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/spec/">Specifications</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/data/">Data API</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/compare/">Compare</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/badges/">Badges</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/changelog/">Changelog</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/blog/">Blog</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="/submit/">Submit Agent</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="https://github.com/YugantM/hvtracker" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+
+  </main>
+</body>
+</html>
