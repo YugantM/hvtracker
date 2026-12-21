@@ -142,7 +142,7 @@ def test_listing_class_is_published_on_every_row():
     assert sum(1 for r in rows if r["listing_class"] == "skill") == 3
 
 
-def _render_agent_page(listing_class, seo_indexed=False):
+def _render_agent_page(listing_class, seo_indexed=False, seo_pruned=False):
     """Render the real agent.html.j2 against a fully-populated row, so the
     §2a noindex conditional is exercised end-to-end, not just source-grepped."""
     import json
@@ -166,6 +166,7 @@ def _render_agent_page(listing_class, seo_indexed=False):
     row["event_chart_svg"] = ""
     row["listing_class"] = listing_class
     row["seo_indexed"] = seo_indexed
+    row["seo_pruned"] = seo_pruned
     return env.get_template("agent.html.j2").render(
         row=row, total=1, updated="", events=[], drift_events=[],
         methodology_version="v4.3", comparisons=[], provider_slugs={}, related=[],

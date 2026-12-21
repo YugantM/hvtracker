@@ -2632,6 +2632,30 @@ def select_indexed_skills(prior, rows: list[dict], size: int = SKILL_INDEX_COHOR
     return {r["slug"] for r in ranked[:size]}
 
 
+# Core-update recovery (December 2026): templated pages that earned no search
+# demand in the 90 days before the 29 Nov demotion are served `noindex, follow`.
+# Evidence and rule: scripts/build_index_prune.py, which writes the frozen list.
+# Until SEO_PRUNE_SITEMAP_UNTIL the pruned pages stay in the sitemap, where the
+# new robots tag re-dates them, so Google recrawls them and drops them sooner;
+# after that date they leave the sitemap and IndexNow.
+SEO_PRUNE_FILE = "index_prune.txt"
+SEO_PRUNE_SITEMAP_UNTIL = "2027-02-01"
+
+
+def load_seo_prune(base_dir: str) -> frozenset:
+    """The pruned paths (e.g. "/agents/<slug>/"); empty if the file is missing."""
+    try:
+        with open(os.path.join(base_dir, SEO_PRUNE_FILE), encoding="utf-8") as f:
+            return frozenset(line.strip() for line in f if line.strip().startswith("/"))
+    except OSError:
+        return frozenset()
+
+
+def seo_prune_advertised(today_iso: str) -> bool:
+    """Whether pruned pages are still listed in the sitemap (the recrawl window)."""
+    return today_iso < SEO_PRUNE_SITEMAP_UNTIL
+
+
 # Sitemap <lastmod> fingerprint. Bump LASTMOD_FP_VERSION whenever the
 # normalization below changes, or a template edit changes markup on many pages
 # without changing what they say (3: JSON-LD values JSON-encoded instead of
@@ -8693,8 +8717,11 @@ def main() -> None:
     except (OSError, json.JSONDecodeError, AttributeError):
         _prior_skills = None
     indexed_skills = select_indexed_skills(_prior_skills, rows)
+    seo_prune = load_seo_prune(base_dir)
+    print(f"Index prune list: {len(seo_prune)} paths served noindex.")
     for row in rows:
         row["seo_indexed"] = row.get("slug") in indexed_skills
+        row["seo_pruned"] = f"/agents/{row.get('slug')}/" in seo_prune
 
     # Per-agent profile pages — /agents/<slug>/index.html
     agent_tmpl = env.get_template("agent.html.j2")
@@ -8950,7 +8977,8 @@ def main() -> None:
         page_dir = os.path.join(eco_dir, page["slug"])
         os.makedirs(page_dir, exist_ok=True)
         with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(eco_tmpl.render(page=page, pages=ecosystem_pages, updated=now_str, is_index=False))
+            f.write(eco_tmpl.render(page=page, pages=ecosystem_pages, updated=now_str, is_index=False,
+                                    noindex=f"/ecosystem/{page['slug']}/" in seo_prune))
     print(f"Built {len(ecosystem_pages)} ecosystem pages under ecosystem/.")
     prune_stale_page_dirs(eco_dir, {p["slug"] for p in ecosystem_pages}, "ecosystem")
 
@@ -9037,7 +9065,8 @@ def main() -> None:
         page_dir = os.path.join(org_dir, org["slug"])
         os.makedirs(page_dir, exist_ok=True)
         with open(os.path.join(page_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(org_tmpl.render(org=org, orgs=org_pages, is_index=False, updated=now_str))
+            f.write(org_tmpl.render(org=org, orgs=org_pages, is_index=False, updated=now_str,
+                                    noindex=f"/org/{org['slug']}/" in seo_prune))
     print(f"Built {len(org_pages)} org pages under org/.")
     prune_stale_page_dirs(org_dir, {o["slug"] for o in org_pages}, "org")
 
@@ -9099,6 +9128,34 @@ def main() -> None:
 
     compare_pair_urls = []
     _cmp_seen = set()
+    # Which generated pairs may be indexed. GSC showed ~815 of ~1,118 compare
+    # pages earned zero impressions in 3 months, so only PROVEN pairs (>=1
+    # impression ever, compare_sitemap_allow.txt) are indexed and advertised,
+    # minus the ones the core-update prune list drops (Dec 2026), plus
+    # COMPARE_SITEMAP_WAVE untested pairs in generation order (top-ranked
+    # categories first) when a test is wanted. The rest stay generated and
+    # linked but are served noindex. Status per URL: proven, wave, pruned, held.
+    def _norm_pair(_p):
+        _a, _sep, _b = _p.partition("-vs-")
+        return _p if not _b else "-vs-".join(sorted((_a, _b)))
+    _allow_path = os.path.join(base_dir, "compare_sitemap_allow.txt")
+    try:
+        with open(_allow_path, encoding="utf-8") as _f:
+            _compare_proven = {_norm_pair(_l.strip()) for _l in _f if _l.strip()}
+    except OSError:
+        _compare_proven = set()
+    _wave_left = [int(os.environ.get("COMPARE_SITEMAP_WAVE", "0"))]
+    compare_pair_status = {}
+
+    def _compare_status(_slug_pair):
+        if f"/compare/{_slug_pair}/" in seo_prune:
+            return "pruned"
+        if _norm_pair(_slug_pair) in _compare_proven:
+            return "proven"
+        if _wave_left[0] > 0:
+            _wave_left[0] -= 1
+            return "wave"
+        return "held"
 
     def _render_compare_pair(_a, _b, _cm):
         _sl = _cmp_lead(_a.get("trust_score"), _b.get("trust_score"))
@@ -9132,11 +9189,14 @@ def main() -> None:
             _ctx.update(lead_name=_hi["name"], lead_score=_cmp_r1(_hi.get("trust_score")), lead_grade=_hi.get("evidence_grade"),
                         trail_score=_cmp_r1(_lo.get("trust_score")), trail_grade=_lo.get("evidence_grade"), gap=_cmp_r1(abs(_as - _bs)),
                         coverage_caveat=compare_coverage_caveat(_hi, _lo))
+        _status = _compare_status(f"{_a['slug']}-vs-{_b['slug']}")
+        _ctx["noindex"] = _status in ("pruned", "held")
         _pdir = os.path.join(compare_dir, f"{_a['slug']}-vs-{_b['slug']}")
         os.makedirs(_pdir, exist_ok=True)
         with open(os.path.join(_pdir, "index.html"), "w", encoding="utf-8") as f:
             f.write(compare_pair_tmpl.render(**_ctx))
         compare_pair_urls.append(f"https://hvtracker.net/compare/{_a['slug']}-vs-{_b['slug']}/")
+        compare_pair_status[compare_pair_urls[-1]] = _status
 
     # Top-8 per category = 28 pairs each (~450 pages) rather than top-3's 3.
     # Compare pages are the best-converting surface after agent profiles
@@ -9329,6 +9389,7 @@ def main() -> None:
         with open(os.path.join(article_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(article_tmpl.render(
                 **article,
+                noindex=f"/blog/{article_slug}/" in seo_prune,
                 article_schema_json=json.dumps(article_schema, ensure_ascii=False),
                 faq_schema_json=json.dumps(faq_schema, ensure_ascii=False),
                 breadcrumb_schema_json=json.dumps(breadcrumb_schema, ensure_ascii=False),
@@ -9388,6 +9449,8 @@ def main() -> None:
 
     # sitemap.xml — /, /methodology, all /agents/<slug>
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    # Pruned pages (load_seo_prune) stay listed until the recrawl window ends.
+    _prune_listed = seo_prune_advertised(today_iso)
     from specs import ALL_SPECS as _ALL_SPECS
     sitemap_urls = [
         ("https://hvtracker.net/", "1.0", "daily"),
@@ -9418,9 +9481,13 @@ def main() -> None:
     sitemap_urls.append(("https://hvtracker.net/registry/", "0.7", "weekly"))
     sitemap_urls.append(("https://hvtracker.net/ecosystem/", "0.8", "daily"))
     for page in ecosystem_pages:
+        if f"/ecosystem/{page['slug']}/" in seo_prune and not _prune_listed:
+            continue
         sitemap_urls.append((f"https://hvtracker.net/ecosystem/{page['slug']}/", "0.8", "daily"))
     sitemap_urls.append(("https://hvtracker.net/org/", "0.7", "daily"))
     for org in org_pages:
+        if f"/org/{org['slug']}/" in seo_prune and not _prune_listed:
+            continue
         sitemap_urls.append((f"https://hvtracker.net/org/{org['slug']}/", "0.7", "daily"))
     sitemap_urls.append(("https://hvtracker.net/blog/", "0.6", "weekly"))
     sitemap_urls.append(("https://hvtracker.net/blog/how-to-evaluate-ai-agent-safety/", "0.8", "monthly"))
@@ -9436,7 +9503,9 @@ def main() -> None:
     sitemap_urls.append(("https://hvtracker.net/blog/haystack-trust-case-study/", "0.9", "weekly"))
     sitemap_urls.append(("https://hvtracker.net/blog/who-ships-your-mcp-servers/", "0.9", "weekly"))
     sitemap_urls.append(("https://hvtracker.net/blog/state-of-public-a2a-agents-2026-11/", "0.9", "weekly"))
-    for _p in snapshot_posts:
+    # Weekly trust-snapshot posts are noindex (blog_snapshot.html.j2): 30 posts
+    # earned 234 impressions and no click in the 90 days to 27 Nov 2026.
+    for _p in snapshot_posts if _prune_listed else ():
         sitemap_urls.append((f"https://hvtracker.net/blog/{_p['slug']}/", "0.7", "monthly"))
     for _p in quarterly_reports:
         sitemap_urls.append((f"https://hvtracker.net/blog/{_p['slug']}/", "0.9", "monthly"))
@@ -9445,6 +9514,8 @@ def main() -> None:
     sitemap_urls.append(("https://hvtracker.net/blog/mcp-server-launch/", "0.9", "weekly"))
     sitemap_urls.append(("https://hvtracker.net/blog/scan-your-stack/", "0.9", "weekly"))
     for article in blog_articles:
+        if f"/blog/{article['slug']}/" in seo_prune and not _prune_listed:
+            continue
         sitemap_urls.append((f"https://hvtracker.net/blog/{article['slug']}/", "0.8", "weekly"))
     for row in rows:
         # Skill pages are served noindex (§2a crawl-budget freeze), so keep them
@@ -9453,46 +9524,27 @@ def main() -> None:
         # decision-4 test cohort is the exception: indexable, so advertised.
         if listing_class(row) == "skill" and row.get("slug") not in indexed_skills:
             continue
+        if row.get("seo_pruned") and not _prune_listed:
+            continue
         sitemap_urls.append((f"https://hvtracker.net/agents/{row['slug']}/", "0.8", "daily"))
     # Legacy entries have their public /agents/<slug>/ page deleted
     # (remove_legacy_public_artifacts); they MUST NOT appear in the sitemap or
     # Google crawls them as 404s.
     # Static comparison pages /compare/<a>-vs-<b>/ are all generated above and
-    # stay reachable, but the sitemap only ADVERTISES the ones worth crawl
-    # budget. GSC showed ~815 of ~1,118 compare pages earned zero impressions in
-    # 3 months while Googlebot's budget is ~347 req/day and falling — advertising
-    # the untested tail just spends discovery crawls on pages that never index.
-    # So: proven pairs (>=1 impression ever, in compare_sitemap_allow.txt) are
-    # always listed; the rest are released COMPARE_SITEMAP_WAVE at a time in
-    # deterministic generation order (top-ranked categories first). Held-back
-    # pairs stay live and get discovered via internal links, not the sitemap.
-    def _norm_pair(_p):
-        _a, _sep, _b = _p.partition("-vs-")
-        return _p if not _b else "-vs-".join(sorted((_a, _b)))
-    _allow_path = os.path.join(base_dir, "compare_sitemap_allow.txt")
-    try:
-        with open(_allow_path, encoding="utf-8") as _f:
-            _compare_proven = {_norm_pair(_l.strip()) for _l in _f if _l.strip()}
-    except OSError:
-        _compare_proven = set()
-    _wave = int(os.environ.get("COMPARE_SITEMAP_WAVE", "150"))
-    _wave_used = 0
-    _cmp_listed = _cmp_proven_hit = 0
+    # stay reachable, but only the indexable ones are ADVERTISED: proven and wave
+    # pairs, plus pruned pairs during the recrawl window (see
+    # compare_pair_status above). Held-back pairs are noindex and never listed.
+    _cmp_counts = {}
     for _cu in compare_pair_urls:
-        _pair = _norm_pair(_cu.rstrip("/").rsplit("/compare/", 1)[-1])
-        if _pair in _compare_proven:
+        _st = compare_pair_status.get(_cu, "held")
+        _cmp_counts[_st] = _cmp_counts.get(_st, 0) + 1
+        if _st == "proven" or (_st == "pruned" and _prune_listed):
             sitemap_urls.append((_cu, "0.7", "weekly"))
-            _cmp_listed += 1
-            _cmp_proven_hit += 1
-        elif _wave_used < _wave:
+        elif _st == "wave":
             sitemap_urls.append((_cu, "0.5", "weekly"))
-            _cmp_listed += 1
-            _wave_used += 1
-        # else: generated + internally linked, but held out of the sitemap
-    print(f"Compare sitemap: {_cmp_listed} listed "
-          f"({_cmp_proven_hit} proven + {_wave_used} wave) of "
-          f"{len(compare_pair_urls)} generated; "
-          f"{len(compare_pair_urls) - _cmp_listed} held back.")
+    print(f"Compare pages: {len(compare_pair_urls)} generated; "
+          + ", ".join(f"{k} {v}" for k, v in sorted(_cmp_counts.items()))
+          + f"; pruned {'listed' if _prune_listed else 'not listed'} in the sitemap.")
     sitemap_urls += [
         ("https://hvtracker.net/compare/", "0.7", "daily"),
         ("https://hvtracker.net/changelog/", "0.6", "weekly"),
