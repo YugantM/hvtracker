@@ -21,7 +21,12 @@ as "(not set)", so it likely fails the Chrome-UA condition. The third check
 disables GA for a 1280x720 screen on its own, since screen size is the only
 thing GA proves it reports. The owner accepted the cost: a 1920x1080 laptop
 at 150% scaling also reports 1280x720 (31 named-browser sessions in 28 days,
-against 10,234 from the crawler)."""
+against 10,234 from the crawler).
+
+In December 2026 a web proxy (lightproxy.net) re-served the site under its own
+host and fired our tag: 129 of the 132 Referral sessions in one week. The
+fourth check disables GA on any host but hvtracker.net, which also keeps
+local and *.test development hosts out."""
 import os
 import subprocess
 
@@ -34,6 +39,7 @@ VIEWPORT_CHECK = (
     '&&/Chrome\\//.test(ua)&&!navigator.brave&&!matchMedia("(display-mode: fullscreen)").matches)'
     '{window["ga-disable-G-TZ8921LR0K"]=true}')
 SCREEN_CHECK = 'if(screen.width===1280&&screen.height===720){window["ga-disable-G-TZ8921LR0K"]=true}'
+HOST_CHECK = 'if(location.hostname!=="hvtracker.net"){window["ga-disable-G-TZ8921LR0K"]=true}'
 
 
 def _tracked_sources():
@@ -56,6 +62,7 @@ def test_every_page_that_loads_ga_guards_it_first():
         if rel != "app.py":  # an f-string there; its rendered output is checked below
             assert VIEWPORT_CHECK in head, f"{rel}: guard lacks the emulated-viewport check"
             assert SCREEN_CHECK in head, f"{rel}: guard lacks the 1280x720 screen check"
+            assert HOST_CHECK in head, f"{rel}: guard lacks the hostname check"
     assert len(pages) >= 30
 
 
@@ -64,6 +71,7 @@ def test_app_pages_render_the_same_checks():
     head = html[:html.index(GA)]
     assert VIEWPORT_CHECK in head
     assert SCREEN_CHECK in head
+    assert HOST_CHECK in head
 
 
 def test_custom_events_skip_webdriver_too():
