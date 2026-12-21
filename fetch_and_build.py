@@ -2642,9 +2642,13 @@ def select_indexed_skills(prior, rows: list[dict], size: int = SKILL_INDEX_COHOR
 # whose hex letters survive number masking, so editing either file re-dated
 # every page; 8: the profile's "Get email alerts" link became a POST form
 # button, #370; 9: the inline GA guard script is dropped, so editing the guard
-# never re-dates every page), so stored hashes are re-keyed without
-# re-stamping every URL (see lastmod_entry).
-LASTMOD_FP_VERSION = 9
+# never re-dates every page; 10: the profile's event-history lists (Recent
+# Changes, Reputation Timeline, runtime drift, custody changes), which slide
+# with a 90-day window: on 21 Dec 2026 the window reached the start of recorded
+# history and the oldest day's events dropped out of 1,072 of 1,485 profiles
+# in one render), so stored hashes are re-keyed without re-stamping every URL
+# (see lastmod_entry).
+LASTMOD_FP_VERSION = 10
 LASTMOD_SKIP_RE = re.compile(rb"<!--lastmod:skip-->.*?<!--/lastmod:skip-->", re.S)
 _LASTMOD_GA_GUARD_RE = re.compile(rb"<script>(?:(?!</script>).)*?ga-disable-G-TZ8921LR0K.*?</script>", re.S)
 _LASTMOD_NUMBER_RE = re.compile(rb"\d+(?:[.,]\d+)*")
