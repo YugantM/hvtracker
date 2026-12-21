@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>State of Public A2A Agents, December 2026: 4,507 Agent Cards, 126 Verifiable Signatures | HVTracker</title>
+  <meta name="description" content="We fetched the A2A discovery documents of 43,296 public hosts. 4,507 serve an Agent Card, 40% valid A2A 1.0, three in four declare no authentication, and 126 carry a signature anyone can verify. On the hosts we saw in November, almost nothing changed.">
+  <link rel="canonical" href="https://hvtracker.net/blog/state-of-public-a2a-agents-2026-12/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="State of Public A2A Agents, December 2026: 4,507 Agent Cards, 126 Verifiable Signatures">
+  <meta property="og:description" content="The second monthly census of public Agent Cards, AI Catalogs and MCP server cards. The count grew 68% because the public frame grew; on the same hosts as November, 27 more cards and 9 more signatures.">
+  <meta property="og:url" content="https://hvtracker.net/blog/state-of-public-a2a-agents-2026-12/">
+  <meta property="og:image" content="https://hvtracker.net/og-v2.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="State of Public A2A Agents, December 2026">
+  <meta name="twitter:description" content="4,507 public Agent Cards: 40% valid A2A 1.0, 75% declare no auth, 126 verifiable signatures. On November's hosts, little moved. The monthly census, with data.">
+  <meta name="twitter:image" content="https://hvtracker.net/og-v2.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "State of Public A2A Agents, December 2026: 4,507 Agent Cards, 126 Verifiable Signatures",
+    "description": "The second monthly census of public A2A Agent Cards, AI Catalogs and MCP server cards: validity against A2A 1.0, declared authentication, card signatures and whether they verify, trust manifests, and what changed on the same hosts since November.",
+    "author": { "@type": "Organization", "name": "HVTracker", "url": "https://hvtracker.net" },
+    "publisher": { "@type": "Organization", "name": "HVTracker", "url": "https://hvtracker.net" },
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "isPartOf": { "@type": "CreativeWorkSeries", "name": "State of Public A2A Agents" },
+    "mainEntityOfPage": "https://hvtracker.net/blog/state-of-public-a2a-agents-2026-12/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "State of public A2A agents: Agent Card, AI Catalog and MCP server card census (2026-12-01)",
+    "description": "Every host among 43,296 public hosts (official MCP registry remote URLs, HVTracker's listed projects and an A2A Registry sample) that serves an A2A Agent Card, an AI Catalog or an MCP server card, with A2A 1.0 validity, declared authentication, signature and verification results, and AI Catalog trust manifests.",
+    "url": "https://hvtracker.net/blog/state-of-public-a2a-agents-2026-12/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": { "@type": "Organization", "name": "HVTracker", "url": "https://hvtracker.net" },
+    "temporalCoverage": "2026-12-01",
+    "distribution": [
+      { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://hvtracker.net/blog/state-of-public-a2a-agents-2026-12/hosts.csv" },
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://hvtracker.net/blog/state-of-public-a2a-agents-2026-12/metrics.json" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "HVTracker", "item": "https://hvtracker.net/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://hvtracker.net/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "State of public A2A agents, December 2026" }
+    ]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#f4f1eb; --surface:#eae6de; --border:#d4cfc5; --text:#1a1a1a; --muted:#6b6560;
+      --accent:#26405e; --accent-lt:rgba(38,64,94,0.08); --green:#2f6846; --red:#9b3c3c; --amber:#8b6914;
+      --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+      --font-sans:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+    }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-sans); font-size:16px; line-height:1.7; min-height:100vh; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .page { max-width:760px; margin:0 auto; padding:0 20px; background:var(--bg); min-height:100vh; }
+    article { padding:36px 0 48px; }
+    h1 { font-size:34px; font-weight:700; line-height:1.15; margin-bottom:12px; }
+    .meta { font-size:13px; color:var(--muted); margin-bottom:32px; font-family:var(--font-mono); }
+    h2 { font-size:22px; font-weight:700; margin-top:36px; margin-bottom:12px; }
+    p { margin-bottom:16px; }
+    ul.list { margin:0 0 16px 22px; }
+    ul.list li { margin-bottom:6px; }
+    code { font-family:var(--font-mono); font-size:14px; background:var(--surface); padding:2px 6px; border-radius:3px; }
+    .callout { background:var(--accent-lt); border-left:3px solid var(--accent); padding:16px 20px; margin:24px 0; border-radius:0 6px 6px 0; font-size:14px; }
+    .callout strong { color:var(--accent); }
+    .stat-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:24px 0; }
+    .stat { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px; text-align:center; }
+    .stat .n { font-family:var(--font-mono); font-size:28px; font-weight:700; color:var(--accent); line-height:1; }
+    .stat .l { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.45; }
+    table { width:100%; border-collapse:collapse; margin:20px 0 24px; font-size:14px; }
+    th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    td.n { font-family:var(--font-mono); white-space:nowrap; text-align:right; }
+    .note { font-size:13px; color:var(--muted); }
+    .cta-box { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:24px; margin:36px 0; text-align:center; }
+    .cta-box h3 { margin-bottom:8px; font-size:18px; }
+    .cta-box p { font-size:14px; color:var(--muted); margin-bottom:16px; }
+    .cta-btn { display:inline-block; background:var(--accent); color:var(--on-accent,#fff); padding:10px 24px; border-radius:5px; font-weight:600; font-size:14px; text-decoration:none; }
+    .cta-btn:hover { opacity:0.9; text-decoration:none; }
+    footer { padding:28px 0; border-top:1px solid var(--border); font-size:11px; color:var(--muted); text-align:center; }
+    footer a { color:var(--accent); }
+    @media (max-width:600px) { h1 { font-size:26px; } table { font-size:12.5px; } th,td { padding:8px 6px; } }
+    /* Dark mode: follows the system, matching static/site.css (this page
+       carries its own palette instead of linking it). */
+    @media (prefers-color-scheme: dark) {
+      html:root {
+        color-scheme: dark;
+        --bg:#15171b; --surface:#1e2126; --surface-2:#262a31; --border:#33373f;
+        --text:#e7e4de; --muted:#aaa49b; --accent:#8fb3dc; --accent-dim:#6f93bd;
+        --accent-lt:rgba(143,179,220,.12); --accent-warm:#e0977f; --on-accent:#0f1216;
+        --green:#74c08f; --red:#e3897f; --amber:#d9b75e; --fresh:#74c08f; --stale:#8e887f;
+        --mocha:#d9b75e; --mocha-lt:rgba(217,183,94,.14);
+      }
+    }
+  </style>
+  <script>
+    (function(){var host=window.location.hostname||"";if(/^(localhost|127(?:\.\d{1,3}){3}|0(?:\.\d{1,3}){3}|::1)$/i.test(host)){window["ga-disable-G-TZ8921LR0K"]=true;return}try{if(localStorage.getItem("hvt_notrack")==="1"){window["ga-disable-G-TZ8921LR0K"]=true;return}}catch(_){}
+    var ua=navigator.userAgent||"";if(navigator.webdriver||/HeadlessChrome|Puppeteer|Playwright|Claude\/[\d.]+.*Electron\/|bot|crawl|spider|curl|wget|python-requests/i.test(ua)){window["ga-disable-G-TZ8921LR0K"]=true}
+    if(screen.width===innerWidth&&screen.height===innerHeight&&navigator.maxTouchPoints===0&&/Chrome\//.test(ua)&&!navigator.brave&&!matchMedia("(display-mode: fullscreen)").matches){window["ga-disable-G-TZ8921LR0K"]=true}
+    if(screen.width===1280&&screen.height===720){window["ga-disable-G-TZ8921LR0K"]=true}if(location.hostname!=="hvtracker.net"){window["ga-disable-G-TZ8921LR0K"]=true}})();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZ8921LR0K"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZ8921LR0K');</script>
+  <script defer src="/analytics.js"></script>
+</head>
+<body data-page-type="blog_article">
+  <!--#site-header-->
+  <div class="page">
+    <article>
+      <h1>State of Public A2A Agents, December 2026: 4,507 Agent Cards, 126 Verifiable Signatures</h1>
+      <div class="meta">December 21, 2026 &middot; 6 min read &middot; HVTracker Research &middot; Edition 2 of a monthly series</div>
+
+      <p>An <a href="https://a2a-protocol.org/latest/specification/">A2A Agent Card</a> is the document an agent publishes at <code>/.well-known/agent-card.json</code> to say who it is, what it can do, where to reach it and how to authenticate. Other agents read it before they connect. This census checks, once a month, what those cards say and whether anyone can verify it. <a href="/blog/state-of-public-a2a-agents-2026-11/">Edition 1</a> covered 1 November.</p>
+
+      <p>On 1 December 2026 we fetched the public discovery documents of 43,296 hosts: every host behind a remote URL in the official MCP registry, the homepage of every project HVTracker lists, and a sample from the A2A Registry. We read only what any client reads, honoured robots.txt, and never called an agent's API. The next run is on 1 January.</p>
+
+      <div class="stat-row">
+        <div class="stat"><div class="n">4,507</div><div class="l">hosts serve an Agent Card (10.8% of reachable hosts)</div></div>
+        <div class="stat"><div class="n">40%</div><div class="l">of those cards are valid against A2A 1.0's required fields</div></div>
+        <div class="stat"><div class="n">75%</div><div class="l">declare no authentication scheme at all</div></div>
+        <div class="stat"><div class="n">126</div><div class="l">carry a signature we could verify (2.8% of cards)</div></div>
+      </div>
+
+      <div class="callout"><strong>Read the counts with the frame.</strong> The frame grew 57% in a month: the official MCP registry went from 54,149 to 79,753 servers, and the A2A Registry's public sitemap now lists 1,316 card hosts instead of 44. Most of the new cards are hosts we hadn't checked before, not hosts that started publishing. The like-for-like answer is in <a href="#same-hosts">the same-hosts table</a>: on the 3,700 hosts that served something in both runs, very little moved.</div>
+
+      <h2 id="same-hosts">On the same hosts, a month changed almost nothing</h2>
+      <p>The cleanest test of whether publishers are improving is to look only at hosts we saw both times. 3,700 hosts served at least one of the documents we check (an Agent Card, an AI Catalog or an MCP server card) on both 1 November and 1 December:</p>
+      <table>
+        <thead><tr><th>Same 3,700 hosts</th><th style="text-align:right">1 Nov</th><th style="text-align:right">1 Dec</th><th style="text-align:right">Change</th></tr></thead>
+        <tbody>
+          <tr><td>Serve an Agent Card</td><td class="n">2,481</td><td class="n">2,508</td><td class="n">+27</td></tr>
+          <tr><td>Card valid against A2A 1.0</td><td class="n">921</td><td class="n">967</td><td class="n">+46</td></tr>
+          <tr><td>Card declares an auth scheme</td><td class="n">633</td><td class="n">642</td><td class="n">+9</td></tr>
+          <tr><td>Card is signed</td><td class="n">155</td><td class="n">164</td><td class="n">+9</td></tr>
+          <tr><td>Signature verifies</td><td class="n">62</td><td class="n">69</td><td class="n">+7</td></tr>
+          <tr><td>Publish an AI Catalog</td><td class="n">1,418</td><td class="n">1,467</td><td class="n">+49</td></tr>
+          <tr><td>Catalog carries trust manifests</td><td class="n">202</td><td class="n">205</td><td class="n">+3</td></tr>
+          <tr><td>Serve at least one MCP server card</td><td class="n">1,101</td><td class="n">1,167</td><td class="n">+66</td></tr>
+        </tbody>
+      </table>
+      <p>31 of these hosts added a card and 4 took theirs down. 46 cards moved to the 1.0 shape, about 2% of the cards on these hosts. Signing and authentication barely moved. If public agents are getting more trustworthy, it isn't happening on a monthly timescale yet. It's happening because new hosts arrive with slightly better habits than the old ones.</p>
+
+      <h2>Most cards still use the old shape</h2>
+      <p>Across the whole frame, 4,097 hosts serve a card at the current path and 410 only at the pre-0.3 path <code>/.well-known/agent.json</code>. 1,789 cards (39.7%) are valid against the required fields of A2A 1.0, up from 36.6% in November. The most common gap is still a missing <code>supportedInterfaces</code> list, on 2,450 cards (54%): those cards use the 0.3 layout, with a single <code>url</code> and a <code>protocolVersion</code>.</p>
+      <table>
+        <thead><tr><th>Declared protocol version</th><th style="text-align:right">Cards</th></tr></thead>
+        <tbody>
+          <tr><td>0.3.0 or 0.3</td><td class="n">1,433</td></tr>
+          <tr><td>1.0</td><td class="n">1,125</td></tr>
+          <tr><td>None declared</td><td class="n">1,002</td></tr>
+          <tr><td>Both 0.3 and 1.0</td><td class="n">409</td></tr>
+          <tr><td>1.x without a specific version</td><td class="n">181</td></tr>
+          <tr><td>Something else (1.0.x variants, MCP protocol dates, 0.2.x, payment and custom strings)</td><td class="n">357</td></tr>
+        </tbody>
+      </table>
+      <p>Other gaps are smaller but basic: 562 cards omit the default input and output modes, 349 omit capabilities, and 346 list no skills at all.</p>
+
+      <h2>Three in four still declare no authentication</h2>
+      <p>3,370 cards (74.8%) declare no security scheme, the same share as November (75.0%). 688 (15.3%) mark authentication as required. Among declared schemes, HTTP auth (669) and API keys (453) lead, then OAuth 2 (226) and mutual TLS (60). 25 cards now declare x402 payments, up from 6.</p>
+      <p>A card that declares nothing isn't proof the endpoint is open: some agents enforce authentication they never mention. But the card is how a client learns what to send, and a silent card leaves every caller to guess. The endpoints themselves look tidy: 96.7% of cards point only at HTTPS interfaces, and 92.1% at the same site that serves the card.</p>
+
+      <h2>Verified signatures nearly doubled, mostly from one source</h2>
+      <p>256 cards (5.7%) carry a signature, most of them EdDSA (157) or ES256 (107).</p>
+      <table>
+        <thead><tr><th>What happened to the 256 signatures</th><th style="text-align:right">Cards</th></tr></thead>
+        <tbody>
+          <tr><td>Verified against a key we could fetch (a same-site <code>jku</code> or an embedded key)</td><td class="n">126</td></tr>
+          <tr><td>Name a key ID but no place to get the key</td><td class="n">102</td></tr>
+          <tr><td>Didn't verify against any canonical form we tried, or the key was missing or malformed</td><td class="n">28</td></tr>
+        </tbody>
+      </table>
+      <p>Verified signatures rose from 65 to 126, and the share of signed cards that verify from 40% to 49%. More than half of that rise is the larger A2A Registry sample: its 1,080 card hosts include 165 signed cards and 67 that verify. Among MCP registry hosts, 91 cards verify. A signature that names no key location still can't be checked by anyone outside the publisher, and that is still 40% of all signed cards. The 28 that failed aren't evidence of tampering: A2A 1.0 signs a canonical form of the card that is hard to reproduce exactly, and we report a failure as exactly that.</p>
+
+      <h2>AI Catalogs doubled again; signed trust manifests didn't</h2>
+      <p>3,026 hosts publish an <code>ai-catalog.json</code> (1,485 in November), 632 of them listing an A2A card. 277 catalogs carry trust manifests, 1,566 manifests in total, the slot where a host or an independent party can attach claims about an agent. But the number of hosts with a signed trust manifest is flat: 46, against 47 in November. Catalogs are spreading as an inventory format faster than anyone is using them to make checkable claims.</p>
+      <p>MCP server cards (SEP-2127) are spreading faster than either: 3,046 of the 44,033 remote URLs we checked (6.9%) serve one, against 1,303 of 28,167 (4.6%) in November.</p>
+
+      <h2>Open-source agent projects still barely take part</h2>
+      <p>Of the 765 HVTracker-listed project homepages we could reach, 53 (6.9%) serve an Agent Card, 18 are valid A2A 1.0, and none is signed, the same picture as November. The hosts sampled from the A2A Registry are the opposite: 1,080 of 1,245 reachable (86.7%) serve a card, 585 of those are valid 1.0, and 165 are signed. Agents built to be found by other agents describe themselves; the open-source software people install mostly doesn't.</p>
+
+      <h2>The whole frame, November to December</h2>
+      <table>
+        <thead><tr><th></th><th style="text-align:right">1 Nov</th><th style="text-align:right">1 Dec</th><th style="text-align:right">Change</th></tr></thead>
+        <tbody>
+          <tr><td>Hosts checked</td><td class="n">27,559</td><td class="n">43,296</td><td class="n">+57%</td></tr>
+          <tr><td>Agent Cards</td><td class="n">2,686</td><td class="n">4,507</td><td class="n">+68%</td></tr>
+          <tr><td>Share of reachable hosts with a card</td><td class="n">10.1%</td><td class="n">10.8%</td><td class="n">flat</td></tr>
+          <tr><td>Valid A2A 1.0 cards</td><td class="n">984</td><td class="n">1,789</td><td class="n">+82%</td></tr>
+          <tr><td>Signed cards</td><td class="n">162</td><td class="n">256</td><td class="n">+58%</td></tr>
+          <tr><td>Verified signatures</td><td class="n">65</td><td class="n">126</td><td class="n">+94%</td></tr>
+          <tr><td>AI Catalogs</td><td class="n">1,485</td><td class="n">3,026</td><td class="n">2.0&times;</td></tr>
+          <tr><td>Catalogs with trust manifests</td><td class="n">206</td><td class="n">277</td><td class="n">+34%</td></tr>
+          <tr><td>MCP server cards</td><td class="n">1,303</td><td class="n">3,046</td><td class="n">2.3&times;</td></tr>
+        </tbody>
+      </table>
+      <p>These totals describe a public agent web that is growing quickly, mostly through new MCP servers and a larger A2A Registry. The table above, on the same hosts, is the one to quote for whether publishers are changing what they do.</p>
+
+      <h2>What to do with this</h2>
+      <p><strong>If you publish an agent:</strong></p>
+      <ul class="list">
+        <li>Move the card to the 1.0 shape: a <code>supportedInterfaces</code> list with a URL, binding and protocol version for each interface. It's the most common gap and the easiest to fix.</li>
+        <li>Declare your security schemes, and mark them required if they are. A client can only send what the card asks for.</li>
+        <li>If you sign the card, publish the key: a <code>jku</code> on your own site that serves the key set. A key ID with nowhere to fetch it can't be checked.</li>
+        <li>If you publish an <code>ai-catalog.json</code>, consider a signed trust manifest: it's the one claim in the catalog a reader can verify.</li>
+      </ul>
+      <p><strong>If your agents connect to other agents:</strong> treat an unsigned or unverifiable card as an unverified claim, prefer agents whose card verifies against a key on their own domain, and check the declared authentication against what the endpoint actually requires.</p>
+      <p>HVTracker keeps a signed public record of agent software; the per-host results behind this post are in the data below, and every listed project's provenance is on its <a href="/">profile page</a>.</p>
+
+      <h2>Method and limits</h2>
+      <ul class="list">
+        <li><strong>Frame:</strong> 43,296 hosts from three public sources, recorded per host: the host of every remote URL in the official MCP registry at its latest versions (41,842 hosts, from 55,142 URLs across 79,753 servers), the homepage host of every project listed on HVTracker (772), and Agent Card hosts from the A2A Registry's public sitemap (1,316). A host can come from more than one source. Shared platforms such as github.com are excluded, because a well-known path there belongs to the platform. 41,824 hosts were reachable.</li>
+        <li><strong>Same-hosts comparison:</strong> hosts present in the published data of both runs, that is, hosts that served an Agent Card, an AI Catalog or an MCP server card on both dates (3,700). Hosts that served nothing in either run aren't in the data, so they're not in this panel.</li>
+        <li><strong>Fetches:</strong> <code>/.well-known/agent-card.json</code>, <code>/.well-known/agent.json</code> and <code>/.well-known/ai-catalog.json</code> per host, and <code>&lt;url&gt;/server-card</code> for up to 20 MCP remote URLs per host. robots.txt was honoured (4,645 hosts block part of it); requests carried an identifying User-Agent, one worker per host with a pause between requests, a 10-second timeout and a 512 KB cap. No credentials, no API calls.</li>
+        <li><strong>Validity</strong> checks the fields A2A 1.0 marks as required (<code>specification/a2a.proto</code>), including each interface's URL, binding and protocol version. It doesn't validate types or values beyond that.</li>
+        <li><strong>Signatures</strong> are checked best-effort. A2A 1.0 signs the card after removing default-valued fields per its protobuf schema; without that schema we try the card as served and two approximations of the stripped form, fetch the key from the <code>jku</code> it names or use an embedded key, and count a card as verified only when one form checks out.</li>
+        <li><strong>Limits:</strong> cards are self-declared, so a declared scheme isn't proof of enforcement and a missing one isn't proof of an open endpoint. The frame leans on MCP hosts, and the A2A Registry part is a sample whose size depends on its public sitemap. These are point-in-time figures from one run.</li>
+      </ul>
+      <p><strong>Data:</strong> <a href="hosts.csv">hosts.csv</a> (one row per host that serves an Agent Card, an AI Catalog or an MCP server card: 7,328 hosts) and <a href="metrics.json">metrics.json</a> (every frame-wide figure above, per source, with the November comparison), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The study runs monthly as a GitHub Action with <a href="https://github.com/YugantM/hvtracker/blob/main/scripts/a2a_card_study.py">a2a_card_study.py</a>; <a href="https://github.com/YugantM/hvtracker/blob/main/scripts/a2a_census_publish.py">a2a_census_publish.py</a> turns a run into these files. If your host is in the data and you think a result is wrong, <a href="https://github.com/YugantM/hvtracker/issues/new">open an issue</a>.</p>
+
+      <div class="cta-box">
+        <h3>Check what you're about to connect</h3>
+        <p>Paste a repository, package or MCP server and get its provenance, evidence coverage and a signed verdict.</p>
+        <a class="cta-btn" href="/verify/">Verify an agent or MCP server</a>
+      </div>
+    </article>
+    <footer>
+      <a href="/">Registry</a> &middot; <a href="/blog/">Blog</a> &middot; <a href="/methodology/">Methodology</a> &middot; <a href="/verify/">Verify</a>
+    </footer>
+  </div>
+</body>
+</html>
