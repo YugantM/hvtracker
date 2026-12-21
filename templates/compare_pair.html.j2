@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include "_head_icons.html.j2" %}
-  <meta name="google-site-verification" content="s2YUWbGP7cJsI6HUCKRX9YCtbVJVyA1Q1_jsNWj1RHc">
+  <meta name="google-site-verification" content="s2YUWbGP7cJsI6HUCKRX9YCtbVJVyA1Q1_jsNWj1RHc">{% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
   {# seo_override: plan 3.1 CTR-test entries only (CTR_TEST_COMPARE) #}
   <title>{% if seo_override %}{{ seo_override.title }}{% else %}{{ a.name }} vs {{ b.name }}: AI agent trust comparison | HVTracker{% endif %}</title>
   <meta name="description" content="{% if seo_override %}{{ seo_override.description }}{% else %}{{ a.name }} scores {{ a.trust_score }}/100 (Grade {{ a.evidence_grade }}), {{ b.name }} scores {{ b.trust_score }}/100 (Grade {{ b.evidence_grade }}). Compared on provenance, OSSF Scorecard, MCP support, maintenance, and downloads — public, checkable evidence, not hype.{% endif %}">

@@ -271,3 +271,31 @@ def test_listed_agent_page_still_serves(site, client):
         slug = json.load(f)["rows"][0]["slug"]
     r = client.get(f"/agents/{slug}/", follow_redirects=False)
     assert r.status_code == 200
+
+
+def test_only_indexable_compare_pages_lack_noindex(site):
+    """Core-update recovery: a compare page is indexable only if it is proven
+    and not pruned. Held-back pairs are never listed and always noindex; pruned
+    pairs are noindex but listed during the recrawl window (the fixture's frozen
+    clock is before SEO_PRUNE_SITEMAP_UNTIL)."""
+    import fetch_and_build
+    robots = '<meta name="robots" content="noindex, follow">'
+    prune = fetch_and_build.load_seo_prune(ROOT)
+    compare_root = os.path.join(site["tmp"], "compare")
+    with open(os.path.join(site["tmp"], "sitemap.xml"), encoding="utf-8") as f:
+        listed = set(re.findall(r"/compare/([a-z0-9.-]+-vs-[a-z0-9.-]+)/", f.read()))
+    seen_held = False
+    for d in os.listdir(compare_root):
+        page = os.path.join(compare_root, d, "index.html")
+        if "-vs-" not in d or not os.path.isfile(page):
+            continue
+        with open(page, encoding="utf-8") as f:
+            noindex = robots in f.read()
+        if f"/compare/{d}/" in prune:
+            assert noindex and d in listed, d
+        elif d in listed:
+            assert not noindex, d
+        else:
+            assert noindex, d
+            seen_held = True
+    assert seen_held
