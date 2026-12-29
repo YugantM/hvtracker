@@ -96,7 +96,7 @@ def _profile_fp(*, rank_delta, targets, checks, events, days_ago=6, projected="C
                             "rank": 60 + (d * 7) % 11, "score": 70.0} for d in range(history_days)]
     row["sparkline_svg"] = fab.render_sparkline_svg(row["rank_history"])
     html = env.get_template("agent.html.j2").render(
-        row=row, total=1705, updated=NOW, events=events, drift_events=[],
+        row=row, total=1705, updated=NOW, events=events, drift_events=fab.filter_drift_events(events),
         methodology_version="v4.3", comparisons=[], provider_slugs={}, related=[],
         compare_targets=targets,
     )
@@ -129,6 +129,27 @@ def test_profile_refresh_noise_keeps_fingerprint():
         checks={"Code-Review": 8, "CI-Tests": 10}, events=[score_event, rank_a], grade="A") != base
 
 
+def test_event_window_slide_keeps_fingerprint():
+    """21 Dec 2026: profile event lists come from a 90-day window of daily
+    snapshots, and that day the window reached the start of recorded history.
+    From then on each day's oldest events drop out of every profile's Recent
+    Changes, Reputation Timeline, runtime-drift and custody lists: 1,072 of
+    1,485 profiles re-dated in one render with no change to any project. The
+    lists are history views of state the page shows elsewhere (grade, MCP
+    status, providers, provenance), so a slide of the window must not move
+    lastmod; a real change still does, through that state."""
+    old = [fab.make_agent_event("2026-09-23", "grade_changed", "Trust grade D → B"),
+           fab.make_agent_event("2026-09-23", "mcp_status_changed",
+                                "Detected MCP server support changed: none → implemented"),
+           fab.make_agent_event("2026-09-23", "provenance_added", "Build provenance published")]
+    kept = [fab.make_agent_event("2026-11-10", "trust_score_changed", "HVTrust up 2.1pts (70.0 → 72.1)")]
+    kw = dict(rank_delta=3, targets=[_target("Cline", 2.1)], checks={"CI-Tests": 10})
+    base = _profile_fp(events=old + kept, **kw)
+    assert _profile_fp(events=kept, **kw) == base
+    assert _profile_fp(events=[], **kw) == base
+    assert _profile_fp(events=kept, grade="A", **kw) != base
+
+
 def test_lastmod_entry_dates():
     v, old = fab.LASTMOD_FP_VERSION, fab.LASTMOD_FP_VERSION - 1
     today, then = "2026-10-05", "2026-09-28"
@@ -156,3 +177,9 @@ def test_template_skip_markers_are_balanced():
         assert opens, f"{name}: rank-driven regions lost their lastmod:skip markers"
         assert len(opens) == len(closes), f"{name}: unbalanced lastmod:skip markers"
         assert all(o < c for o, c in zip(opens, closes)), f"{name}: marker out of order"
+        # LASTMOD_SKIP_RE is non-greedy: a region opened inside another ends at
+        # the inner close and leaves the rest of the outer one in the hash.
+        depth = 0
+        for m in re.finditer(r"<!--(/?)lastmod:skip-->", src):
+            depth += -1 if m.group(1) else 1
+            assert depth in (0, 1), f"{name}: nested lastmod:skip region at offset {m.start()}"

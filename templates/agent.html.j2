@@ -909,7 +909,7 @@
 
       <div class="cchanges">
         <h3>Changes to this chain</h3>
-        {% if custody_events %}
+        <!--lastmod:skip-->{% if custody_events %}
         <ul>
           {% for e in (custody_events | reverse | list)[:6] %}
           <li><span class="timeline-date">{{ e.date }}</span> {{ e.detail }}</li>
@@ -917,7 +917,7 @@
         </ul>
         {% else %}
         <p>No change to package provenance, package source links, Scorecard coverage or license in HVTracker's daily snapshots of {{ row.name }}.</p>
-        {% endif %}
+        {% endif %}<!--/lastmod:skip-->
       </div>
 
       <div class="cfoot">
@@ -1048,11 +1048,11 @@
           <div class="review-value">{{ row.review_insights.improvement }}</div>
         </div>
       </div>
-      {% if row.recent_events %}
+      <!--lastmod:skip-->{% if row.recent_events %}
       <div class="recent-changes">
         <div class="review-kicker">Recent Changes</div>
         <div class="recent-change-list">
-          {% for e in row.recent_events[-3:]|reverse %}{% set rank_move = e.type == "rank_changed" %}{% if rank_move %}<!--lastmod:skip-->{% endif %}
+          {% for e in row.recent_events[-3:]|reverse %}
           <div class="recent-change-item">
             <div class="recent-change-date">{{ e.date }}</div>
             <div class="recent-change-body">
@@ -1060,10 +1060,10 @@
               <div class="recent-change-detail">{{ e.detail }}</div>
             </div>
           </div>
-          {% if rank_move %}<!--/lastmod:skip-->{% endif %}{% endfor %}
+          {% endfor %}
         </div>
       </div>
-      {% endif %}
+      {% endif %}<!--/lastmod:skip-->
       {% if row.remediation_steps %}
       <div class="remediation-panel">
         <div class="review-kicker">Maintainer Checklist</div>
@@ -1429,7 +1429,7 @@
           <li class="live">Package provenance drift live</li>
         </ul>
 
-        {% if drift_events %}
+        <!--lastmod:skip-->{% if drift_events %}
         <div class="runtime-kicker" style="margin-top:18px">How this surface has changed</div>
         <p class="runtime-intro">Detected changes to {{ row.name }}'s runtime surface and supply-chain posture, from daily public-signal snapshots. A change here means our detectors see something different — a genuinely changed capability, or better evidence of an existing one.</p>
         <div class="timeline-scroll">
@@ -1445,7 +1445,7 @@
           {% endfor %}
           </div>
         </div>
-        {% endif %}
+        {% endif %}<!--/lastmod:skip-->
       </div>
       </div>
     </details>
@@ -1504,7 +1504,7 @@
     </section>
     {% endif %}
 
-    {% if events %}
+    <!--lastmod:skip-->{% if events %}
     <details class="fold">
       <summary>
         <h2>Reputation Timeline</h2>
@@ -1516,7 +1516,7 @@
       {% endif %}
       <div class="timeline-scroll">
         <div class="timeline-event-list">
-        {% for e in events|reverse %}{% set rank_move = e.type == "rank_changed" %}{% if rank_move %}<!--lastmod:skip-->{% endif %}
+        {% for e in events|reverse %}
         <div class="timeline-event">
           <span class="timeline-date">{{ e.date }}</span>
           <div class="timeline-body">
@@ -1524,12 +1524,12 @@
             <div class="timeline-detail">{{ e.detail }}</div>
           </div>
         </div>
-        {% if rank_move %}<!--/lastmod:skip-->{% endif %}{% endfor %}
+        {% endfor %}
         </div>
       </div>
       </div>
     </details>
-    {% endif %}
+    {% endif %}<!--/lastmod:skip-->
 
     <section class="links">
       <a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">GitHub →</a>
