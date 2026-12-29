@@ -10,8 +10,10 @@
      The page still renders and serves; only Google indexing pauses. Reversible —
      remove this block to re-index. `follow` keeps link equity flowing.
      Decision 4 (Sep 2026): a fixed cohort of 100 skills (row.seo_indexed) is
-     indexable as a test — see select_indexed_skills. #}
-  {% if row.listing_class == 'skill' and not row.seo_indexed %}<meta name="robots" content="noindex, follow">{% endif %}
+     indexable as a test — see select_indexed_skills.
+     Core-update recovery (Dec 2026): profiles in index_prune.txt
+     (row.seo_pruned) earned no search demand and are noindexed too. #}
+  {% if (row.listing_class == 'skill' and not row.seo_indexed) or row.seo_pruned %}<meta name="robots" content="noindex, follow">{% endif %}
   <title>{% if seo_override %}{{ seo_override.title }}{% else %}Is {{ row.name }} Safe? Trust Score &amp; Safety Signals | HVTracker{% endif %}</title>
   <meta name="description" content="{% if seo_override %}{{ seo_override.description }}{% else %}Is {{ row.name }} safe? It scores {{ row.trust_score }}/100 (Grade {{ row.evidence_grade }}) on HVTracker — an independent trust score from supply-chain provenance, OSSF Scorecard, maintenance, and adoption signals.{% endif %}">
   <link rel="canonical" href="https://hvtracker.net/agents/{{ row.slug }}/">

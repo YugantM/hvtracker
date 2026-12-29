@@ -53,6 +53,7 @@ COPY docs/import-candidates.json docs/import-candidates.json
 # it the render falls back to an empty allowlist and holds every compare pair
 # out of the sitemap.
 COPY compare_sitemap_allow.txt compare_sitemap_allow.txt
+COPY index_prune.txt index_prune.txt
 COPY compare/index.html compare/index.html
 COPY verify/index.html verify/index.html
 COPY live/index.html live/index.html
