@@ -1,11 +1,17 @@
 """Open-lookup gating + provisional verdict (open_lookup.py, P2)."""
+from datetime import datetime, timedelta, timezone
+
 import open_lookup
+
+# Pushed 30 days ago, relative to the clock: a fixed date crossed the 180-day
+# "active" window on 7 Dec 2026 and turned this suite red on every PR.
+_RECENT_PUSH = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 AI_REPO = {
     "full_name": "acme/agent", "name": "agent",
     "description": "An autonomous AI agent framework",
     "topics": ["ai-agent"], "stargazers_count": 5000,
-    "license": {"spdx_id": "MIT"}, "pushed_at": "2026-06-10T00:00:00Z",
+    "license": {"spdx_id": "MIT"}, "pushed_at": _RECENT_PUSH,
     "archived": False,
 }
 
