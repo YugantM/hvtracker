@@ -1344,6 +1344,32 @@ bottom of the main section. Record new milestones here, not in `CLAUDE.md`.
   CVE-2026-88062 facts; REA and OpenBot facts render; both batch 2 titles
   served. Still open with the owner: Zenodo DOI for the census
   (docs/zenodo-dataset.md) and one newsletter note for the edition.
+- **Core-update recovery #425–#430, DEPLOYED 2026-12-29 in two deploys** (owner,
+  in the hv_marketing session: "Yes, deploy both"). Why: Google impressions
+  fell ~97% from 29 Nov, during the December 2026 core update, while Bing and
+  DuckDuckGo held. Plan and checkpoints (5 Jan, 9 Feb, 9 Mar):
+  https://claude.ai/artifact/XhFg1tre7y4YHDW2roZdtX.
+  - Deploy 1, 18:33 UTC (401dfe3b @ b68eb9e7): #425 open-lookup test clock,
+    #430 event lists out of the profile lastmod, `LASTMOD_FP_VERSION` 9 → 10.
+    First render: 0 of 1,485 profile dates moved. The 20:00 refresh then
+    re-dated 44, none from the event lists in the 16 inspected. The 90-day
+    window only slides at the first refresh after 00:00 UTC, so compare the
+    daily counts from 30 Dec (276 on 29 Dec before the fix).
+  - Deploy 2, 20:18 UTC (a8d08f9d @ ffc26c09): #426 prune, #429 /about/, #428 GA
+    only on hvtracker.net, #427 A2A census edition 2. Kept apart from #430
+    because a version bump keeps old dates for one render, which would have
+    swallowed the pruned pages' re-date.
+  - #426 was corrected before merge: noindex also removes a page from Bing and
+    DuckDuckGo, but the list came from Google data alone. 40 pages were
+    restored (1,434 → 1,394) and 13 visited compare pairs allowlisted. Check
+    GA4 for non-Google search visits before any later prune.
+  - Checks: predeploy_check OK both times (roster 1,817, live 1,817), no refresh
+    running, build_report invariants [], package failures only `AynOps/AynOps`.
+    Live: 1,394 of 1,394 pruned pages `noindex, follow` and dated 29 Dec in the
+    sitemap; 992 other listed pages indexable, the 31 weekly snapshots noindex;
+    all 173 pages with non-Google search visits indexable; /about/, the
+    December post, metrics.json and hosts.csv 200; sitemap 2,449 URLs.
+  - Pruned pages leave the sitemap on 2027-02-01 (`SEO_PRUNE_SITEMAP_UNTIL`).
 
 ## Entries recorded only in the old AGENTS.md
 
