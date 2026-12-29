@@ -90,3 +90,17 @@ def test_sitemap_skips_pruned_pages_after_the_window():
         start = src.index(loc)
         assert "not _prune_listed" in src[start - 200:start], loc
     assert "for _p in snapshot_posts if _prune_listed else ()" in src
+
+
+def test_pages_with_visits_from_other_search_engines_stay_indexable():
+    """noindex drops a page from Bing and DuckDuckGo too. These had engaged
+    visits from them, so they must be off the prune list, and a compare pair must
+    also be in the allowlist (a pair missing there is served noindex)."""
+    pruned = fab.load_seo_prune(ROOT)
+    for path in ("/compare/hindsight-vs-openviking/", "/agents/sandbase-harness/",
+                 "/agents/voyager/", "/org/mario-andreschak/", "/agents/tidb/"):
+        assert path not in pruned, path
+    with open(os.path.join(ROOT, "compare_sitemap_allow.txt"), encoding="utf-8") as f:
+        allowed = {line.strip() for line in f}
+    for pair in ("hindsight-vs-openviking", "openmausbot-vs-rakazo", "mem0-vs-openviking"):
+        assert pair in allowed, pair

@@ -20,6 +20,14 @@ Rule, per page in the live sitemap (only the templated sections below):
   prune if impressions < MIN_IMPRESSIONS and clicks == 0 in WINDOW
   except /agents/ profiles missing from --listed-before (listed too recently
   to judge; batches 3-6 went live from 9 Oct to 10 Nov).
+Restored by hand on 29 Dec 2026, before the first deploy: noindex also removes a
+page from Bing and DuckDuckGo, which the rule above can't see. 39 listed pages
+had at least one engaged visit from a non-Google search engine in GA4 (29 Aug to
+28 Dec; /compare/hindsight-vs-openviking/ alone had 41), and /agents/tidb/ got a
+Google click after WINDOW. Compare pairs with such visits also went into
+compare_sitemap_allow.txt, since a pair missing there is noindexed too. Do the
+same check before any later re-run.
+
 Hand-written posts (blog_static/), category, use-case and static pages are never
 eligible. Weekly trust-snapshot posts are noindexed by their template instead.
 
