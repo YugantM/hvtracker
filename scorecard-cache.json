@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-31T12:14:25Z",
+  "scanned_at": "2026-12-31T19:46:15Z",
   "agents": {
     "anthropics/claude-code": {
       "score": 5.6,
@@ -23,7 +23,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-30T23:04:41Z"
+      "scanned_at": "2026-12-31T19:45:33Z"
     },
     "All-Hands-AI/OpenHands": {
       "score": 5.9,
@@ -1058,7 +1058,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-21T16:34:44Z"
+      "scanned_at": "2026-12-31T19:29:30Z"
     },
     "QwenLM/Qwen-Agent": {
       "score": 3.6,
@@ -1516,7 +1516,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-19T14:07:05Z"
+      "scanned_at": "2026-12-31T19:28:49Z"
     },
     "flyteorg/flyte": {
       "score": 5.9,
@@ -1759,7 +1759,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T22:52:34Z"
+      "scanned_at": "2026-12-31T19:44:13Z"
     },
     "livekit/agents": {
       "score": 6.2,
@@ -2312,7 +2312,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-29T19:56:34Z"
+      "scanned_at": "2026-12-31T19:40:24Z"
     },
     "openclaw/openclaw": {
       "score": 6.3,
@@ -3326,13 +3326,13 @@
       "scanned_at": "2026-12-29T19:59:52Z"
     },
     "huggingface/lerobot": {
-      "score": 7.5,
+      "score": 7.0,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 5,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 10,
+        "Code-Review": 9,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 10,
@@ -3341,13 +3341,13 @@
         "Maintained": 10,
         "Packaging": 10,
         "Pinned-Dependencies": 5,
-        "SAST": 4,
+        "SAST": 3,
         "Security-Policy": 10,
         "Signed-Releases": 0,
         "Token-Permissions": 8,
-        "Vulnerabilities": 9
+        "Vulnerabilities": 4
       },
-      "scanned_at": "2026-11-30T15:17:43Z"
+      "scanned_at": "2026-12-31T19:26:46Z"
     },
     "SalesforceAIResearch/AgentLite": {
       "score": 3.2,
@@ -3611,7 +3611,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-29T12:17:41Z"
+      "scanned_at": "2026-12-31T19:38:50Z"
     },
     "SamuelSchmidgall/AgentLaboratory": {
       "score": 1.8,
@@ -6914,7 +6914,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-29T03:33:48Z"
+      "scanned_at": "2026-12-31T19:37:48Z"
     },
     "modelcontextprotocol/modelcontextprotocol": {
       "score": 6.6,
@@ -7300,7 +7300,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T09:17:30Z"
+      "scanned_at": "2026-12-31T19:41:48Z"
     },
     "Alibaba-NLP/DeepResearch": {
       "score": 1.5,
@@ -7356,9 +7356,9 @@
       "checks": {
         "Binary-Artifacts": 0,
         "Branch-Protection": 0,
-        "CI-Tests": 9,
+        "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 4,
+        "Code-Review": 3,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 10,
@@ -7367,13 +7367,13 @@
         "Maintained": 10,
         "Packaging": 10,
         "Pinned-Dependencies": 0,
-        "SAST": 9,
+        "SAST": 10,
         "Security-Policy": 10,
         "Signed-Releases": -1,
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-26T20:22:08Z"
+      "scanned_at": "2026-12-31T19:34:07Z"
     },
     "CherryHQ/cherry-studio": {
       "score": 4.9,
@@ -7834,7 +7834,7 @@
         "Vulnerabilities": 0
       },
       "scanned_at": "2026-10-28T00:58:58Z",
-      "scan_failed_at": "2026-12-27T11:16:15Z"
+      "scan_failed_at": "2026-12-31T19:34:43Z"
     },
     "SWE-agent/mini-swe-agent": {
       "score": 6.1,
@@ -8839,13 +8839,13 @@
       "scanned_at": "2026-12-31T11:57:39Z"
     },
     "gastownhall/beads": {
-      "score": 5.1,
+      "score": 4.7,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 3,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 6,
+        "Code-Review": 3,
         "Contributors": 10,
         "Dangerous-Workflow": 0,
         "Dependency-Update-Tool": 10,
@@ -8858,9 +8858,9 @@
         "Security-Policy": 10,
         "Signed-Releases": 0,
         "Token-Permissions": 0,
-        "Vulnerabilities": 4
+        "Vulnerabilities": 1
       },
-      "scanned_at": "2026-12-28T02:06:02Z"
+      "scanned_at": "2026-12-31T19:36:42Z"
     },
     "microsoft/magentic-ui": {
       "score": 5.5,
@@ -9031,13 +9031,13 @@
       "scanned_at": "2026-12-20T00:40:19Z"
     },
     "anthropics/claude-agent-sdk-python": {
-      "score": 5.2,
+      "score": 4.8,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 5,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 4,
+        "Code-Review": 2,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 0,
@@ -9050,9 +9050,9 @@
         "Security-Policy": 0,
         "Signed-Releases": -1,
         "Token-Permissions": 0,
-        "Vulnerabilities": 10
+        "Vulnerabilities": 8
       },
-      "scanned_at": "2026-12-19T13:50:03Z"
+      "scanned_at": "2026-12-31T19:28:08Z"
     },
     "rowboatlabs/rowboat": {
       "score": 3.8,
@@ -9508,7 +9508,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T23:03:14Z"
+      "scanned_at": "2026-12-31T19:45:08Z"
     },
     "metatool-ai/metamcp": {
       "score": 4.6,
@@ -9580,7 +9580,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T17:10:16Z"
+      "scanned_at": "2026-12-31T19:43:39Z"
     },
     "TencentCloud/CubeSandbox": {
       "score": 5.2,
@@ -9823,13 +9823,13 @@
       "scanned_at": "2026-12-31T11:57:14Z"
     },
     "taylorwilsdon/google_workspace_mcp": {
-      "score": 6.9,
+      "score": 7.0,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 3,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 4,
+        "Code-Review": 3,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 10,
@@ -9838,13 +9838,13 @@
         "Maintained": 10,
         "Packaging": 10,
         "Pinned-Dependencies": 5,
-        "SAST": 0,
+        "SAST": 4,
         "Security-Policy": 10,
         "Signed-Releases": 0,
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-30T01:10:11Z"
+      "scanned_at": "2026-12-31T19:41:06Z"
     },
     "modelcontextprotocol/csharp-sdk": {
       "score": 7.2,
@@ -10039,7 +10039,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-29T12:20:15Z"
+      "scanned_at": "2026-12-31T19:39:06Z"
     },
     "modelcontextprotocol/mcpb": {
       "score": 5.5,
@@ -10511,7 +10511,7 @@
         "Branch-Protection": 4,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 9,
+        "Code-Review": 10,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 10,
@@ -10524,9 +10524,9 @@
         "Security-Policy": 10,
         "Signed-Releases": 0,
         "Token-Permissions": 10,
-        "Vulnerabilities": 5
+        "Vulnerabilities": 4
       },
-      "scanned_at": "2026-12-26T08:45:13Z"
+      "scanned_at": "2026-12-31T19:32:50Z"
     },
     "coleam00/Archon": {
       "score": 5.0,
@@ -10676,7 +10676,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-16T02:51:24Z"
+      "scanned_at": "2026-12-31T19:27:38Z"
     },
     "DeusData/codebase-memory-mcp": {
       "score": 7.1,
@@ -10868,7 +10868,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T23:02:06Z"
+      "scanned_at": "2026-12-31T19:44:56Z"
     },
     "browseros-ai/BrowserOS": {
       "score": 5.0,
@@ -11037,7 +11037,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-25T10:06:28Z"
+      "scanned_at": "2026-12-31T19:31:17Z"
     },
     "awslabs/mcp-server-for-oscal": {
       "score": 3.5,
@@ -11325,7 +11325,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T17:00:15Z"
+      "scanned_at": "2026-12-31T19:42:31Z"
     },
     "sbroenne/mcp-server-excel": {
       "score": 6.5,
@@ -11760,11 +11760,11 @@
       "scanned_at": "2026-12-29T19:46:36Z"
     },
     "izzzzzi/codewiki-mcp": {
-      "score": 3.8,
+      "score": 3.2,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
-        "CI-Tests": 10,
+        "CI-Tests": 0,
         "CII-Best-Practices": 0,
         "Code-Review": 0,
         "Contributors": 3,
@@ -11773,7 +11773,7 @@
         "Fuzzing": 0,
         "License": 10,
         "Maintained": 0,
-        "Packaging": 10,
+        "Packaging": -1,
         "Pinned-Dependencies": 3,
         "SAST": 0,
         "Security-Policy": 0,
@@ -11781,7 +11781,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-11-15T07:32:36Z"
+      "scanned_at": "2026-12-31T19:26:22Z"
     },
     "deployhq/deployhq-mcp-server": {
       "score": 2.8,
@@ -11832,7 +11832,7 @@
       "scanned_at": "2026-12-29T20:01:07Z"
     },
     "ejentum/ejentum-mcp": {
-      "score": 4.0,
+      "score": 4.8,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
@@ -11844,16 +11844,16 @@
         "Dependency-Update-Tool": 0,
         "Fuzzing": 0,
         "License": 10,
-        "Maintained": 6,
+        "Maintained": 8,
         "Packaging": 10,
         "Pinned-Dependencies": 3,
         "SAST": 0,
         "Security-Policy": 0,
         "Signed-Releases": -1,
         "Token-Permissions": 10,
-        "Vulnerabilities": 0
+        "Vulnerabilities": 8
       },
-      "scanned_at": "2026-12-06T20:07:31Z"
+      "scanned_at": "2026-12-31T19:27:05Z"
     },
     "chris-schra/mcp-funnel": {
       "score": 1.5,
@@ -12406,7 +12406,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T01:20:18Z"
+      "scanned_at": "2026-12-31T19:41:18Z"
     },
     "microsoft/azure-devops-mcp": {
       "score": 7.2,
@@ -12430,7 +12430,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-26T20:16:13Z"
+      "scanned_at": "2026-12-31T19:33:33Z"
     },
     "bardesss/arr-mcp": {
       "score": 7.1,
@@ -13102,7 +13102,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-26T08:43:51Z"
+      "scanned_at": "2026-12-31T19:32:23Z"
     },
     "ooples/token-optimizer-mcp": {
       "score": 6.5,
@@ -13129,13 +13129,13 @@
       "scanned_at": "2026-12-31T12:05:28Z"
     },
     "openclaw/Peekaboo": {
-      "score": 6.5,
+      "score": 6.8,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 3,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 0,
+        "Code-Review": 2,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 10,
@@ -13143,14 +13143,14 @@
         "License": 10,
         "Maintained": 10,
         "Packaging": -1,
-        "Pinned-Dependencies": 5,
-        "SAST": 8,
+        "Pinned-Dependencies": 6,
+        "SAST": 9,
         "Security-Policy": 4,
         "Signed-Releases": 0,
         "Token-Permissions": 9,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-23T20:33:28Z"
+      "scanned_at": "2026-12-31T19:30:20Z"
     },
     "verygoodplugins/mcp-freescout": {
       "score": 6.8,
@@ -15506,10 +15506,10 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-19T21:51:12Z"
+      "scanned_at": "2026-12-31T19:28:53Z"
     },
     "hyhmrright/brooks-lint": {
-      "score": 5.2,
+      "score": 5.0,
       "checks": {
         "Binary-Artifacts": 0,
         "Branch-Protection": 3,
@@ -15523,14 +15523,14 @@
         "License": 10,
         "Maintained": 10,
         "Packaging": -1,
-        "Pinned-Dependencies": 10,
+        "Pinned-Dependencies": 8,
         "SAST": 0,
         "Security-Policy": 10,
         "Signed-Releases": 0,
         "Token-Permissions": 9,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-18T00:14:19Z"
+      "scanned_at": "2026-12-31T19:27:50Z"
     },
     "NanmiCoder/dsh-agent-teams": {
       "score": 4.1,
@@ -15674,7 +15674,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-27T18:00:28Z"
+      "scanned_at": "2026-12-31T19:35:06Z"
     },
     "hashgraph-online/hol-guard": {
       "score": 8.7,
@@ -15797,11 +15797,11 @@
       "scanned_at": "2026-12-31T03:31:50Z"
     },
     "scoutapp/scout-mcp-local": {
-      "score": 5.1,
+      "score": 4.9,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 5,
-        "CI-Tests": 5,
+        "CI-Tests": 2,
         "CII-Best-Practices": 0,
         "Code-Review": 10,
         "Contributors": 3,
@@ -15809,7 +15809,7 @@
         "Dependency-Update-Tool": 10,
         "Fuzzing": 0,
         "License": 10,
-        "Maintained": 4,
+        "Maintained": 3,
         "Packaging": 10,
         "Pinned-Dependencies": 2,
         "SAST": 0,
@@ -15818,7 +15818,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-19T22:00:15Z"
+      "scanned_at": "2026-12-31T19:29:08Z"
     },
     "Yeachan-Heo/oh-my-claudecode": {
       "score": 4.7,
@@ -16948,7 +16948,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T22:56:44Z"
+      "scanned_at": "2026-12-31T19:44:33Z"
     },
     "dotnet/skills": {
       "score": 5.5,
@@ -16972,7 +16972,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 6
       },
-      "scanned_at": "2026-12-29T19:42:07Z"
+      "scanned_at": "2026-12-31T19:40:07Z"
     },
     "paiml/rust-mcp-sdk": {
       "score": 5.1,
@@ -18101,7 +18101,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-22T13:25:50Z"
+      "scanned_at": "2026-12-31T19:29:47Z"
     },
     "zapier/zapier-mcp": {
       "score": 5.0,
@@ -18198,7 +18198,7 @@
         "Vulnerabilities": 0
       },
       "scanned_at": "2026-11-01T16:47:41Z",
-      "scan_failed_at": "2026-12-16T14:08:28Z"
+      "scan_failed_at": "2026-12-31T19:27:39Z"
     },
     "oxylabs/agent-skills": {
       "score": 3.8,
@@ -19377,7 +19377,7 @@
         "Token-Permissions": 9,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-27T04:03:39Z"
+      "scanned_at": "2026-12-31T19:34:12Z"
     },
     "conorluddy/ios-simulator-skill": {
       "score": 3.9,
@@ -19809,7 +19809,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T22:54:59Z"
+      "scanned_at": "2026-12-31T19:44:18Z"
     },
     "siteboon/claudecodeui": {
       "score": 5.0,
@@ -20364,7 +20364,7 @@
       "scanned_at": "2026-12-26T15:37:11Z"
     },
     "karanb192/reddit-mcp-buddy": {
-      "score": 5.7,
+      "score": 5.1,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 3,
@@ -20383,9 +20383,9 @@
         "Security-Policy": 10,
         "Signed-Releases": 0,
         "Token-Permissions": 9,
-        "Vulnerabilities": 9
+        "Vulnerabilities": 1
       },
-      "scanned_at": "2026-12-30T17:02:14Z"
+      "scanned_at": "2026-12-31T19:42:52Z"
     },
     "conorbronsdon/avoid-ai-writing": {
       "score": 6.9,
@@ -20433,7 +20433,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-29T20:02:01Z"
+      "scanned_at": "2026-12-31T19:40:37Z"
     },
     "echoVic/boss-skill": {
       "score": 6.8,
@@ -21251,7 +21251,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-29T12:21:44Z"
+      "scanned_at": "2026-12-31T19:39:15Z"
     },
     "cablate/mcp-google-map": {
       "score": 3.5,
@@ -22429,7 +22429,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-30T16:57:51Z"
+      "scanned_at": "2026-12-31T19:42:17Z"
     },
     "shadowrootdev/awesome-agent-skills-mcp": {
       "score": 3.8,
@@ -22720,7 +22720,7 @@
       "scanned_at": "2026-12-31T03:24:11Z"
     },
     "configcat/mcp-server": {
-      "score": 6.0,
+      "score": 5.7,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 5,
@@ -22739,9 +22739,9 @@
         "Security-Policy": 0,
         "Signed-Releases": -1,
         "Token-Permissions": 0,
-        "Vulnerabilities": 7
+        "Vulnerabilities": 4
       },
-      "scanned_at": "2026-12-30T01:24:00Z"
+      "scanned_at": "2026-12-31T19:41:36Z"
     },
     "postmanlabs/postman-mcp-server": {
       "score": 5.0,
@@ -23365,7 +23365,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-24T01:20:24Z"
+      "scanned_at": "2026-12-31T19:30:37Z"
     },
     "Ninjabeam20/SportIQ-MCP": {
       "score": 6.4,
@@ -23509,7 +23509,7 @@
         "Token-Permissions": 9,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-26T02:04:59Z"
+      "scanned_at": "2026-12-31T19:31:47Z"
     },
     "iwe-org/iwe": {
       "score": 4.5,
@@ -23752,7 +23752,7 @@
       "scanned_at": "2026-12-30T17:01:33Z"
     },
     "JCodesMore/ai-website-cloner-template": {
-      "score": 5.5,
+      "score": 5.0,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
@@ -23771,9 +23771,9 @@
         "Security-Policy": 10,
         "Signed-Releases": -1,
         "Token-Permissions": 0,
-        "Vulnerabilities": 10
+        "Vulnerabilities": 4
       },
-      "scanned_at": "2026-12-25T09:52:47Z"
+      "scanned_at": "2026-12-31T19:30:57Z"
     },
     "takahirom/arbigent": {
       "score": 6.2,
@@ -23797,7 +23797,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-27T22:10:32Z"
+      "scanned_at": "2026-12-31T19:36:09Z"
     },
     "specstoryai/getspecstory": {
       "score": 5.5,
@@ -26199,7 +26199,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 9
       },
-      "scanned_at": "2026-12-31T11:59:13Z"
+      "scanned_at": "2026-12-31T19:46:04Z"
     },
     "ihor-sokoliuk/mcp-searxng": {
       "score": 8.4,
@@ -27235,7 +27235,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-26T08:28:51Z"
+      "scanned_at": "2026-12-31T19:32:02Z"
     },
     "Carbon-Arc/mcp": {
       "score": 2.6,
@@ -28995,11 +28995,11 @@
       "scanned_at": "2026-12-25T17:13:24Z"
     },
     "SoundBlaster/XcodeMCPWrapper": {
-      "score": 4.4,
+      "score": 3.9,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 3,
-        "CI-Tests": 10,
+        "CI-Tests": 5,
         "CII-Best-Practices": 0,
         "Code-Review": 0,
         "Contributors": 10,
@@ -29007,7 +29007,7 @@
         "Dependency-Update-Tool": 0,
         "Fuzzing": 0,
         "License": 10,
-        "Maintained": 4,
+        "Maintained": 0,
         "Packaging": 10,
         "Pinned-Dependencies": 0,
         "SAST": 0,
@@ -29016,7 +29016,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-05T13:00:21Z"
+      "scanned_at": "2026-12-31T19:26:57Z"
     },
     "billy-enrizky/openbrowser-ai": {
       "score": 4.1,
@@ -29211,11 +29211,11 @@
       "scanned_at": "2026-12-27T17:54:11Z"
     },
     "himself65/finance-skills": {
-      "score": 3.5,
+      "score": 3.9,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
-        "CI-Tests": -1,
+        "CI-Tests": 10,
         "CII-Best-Practices": 0,
         "Code-Review": 0,
         "Contributors": 10,
@@ -29223,7 +29223,7 @@
         "Dependency-Update-Tool": 0,
         "Fuzzing": 0,
         "License": 10,
-        "Maintained": 6,
+        "Maintained": 8,
         "Packaging": -1,
         "Pinned-Dependencies": 0,
         "SAST": 0,
@@ -29232,7 +29232,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-09T23:26:29Z"
+      "scanned_at": "2026-12-31T19:27:12Z"
     },
     "muratcankoylan/Agent-Skills-for-Context-Engineering": {
       "score": 3.4,
@@ -29833,7 +29833,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-29T20:03:10Z"
+      "scanned_at": "2026-12-31T19:40:41Z"
     },
     "omnuron/omniclaw": {
       "score": 4.5,
@@ -29980,7 +29980,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-30T01:20:13Z"
+      "scanned_at": "2026-12-31T19:41:12Z"
     },
     "anthropics/claude-plugins-official": {
       "score": 5.0,
@@ -30607,7 +30607,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T17:01:07Z"
+      "scanned_at": "2026-12-31T19:42:37Z"
     },
     "AI-QL/tuui": {
       "score": 2.6,
@@ -31448,7 +31448,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-27T18:02:24Z"
+      "scanned_at": "2026-12-31T19:35:47Z"
     },
     "osama-ata/p6xer-mcp-server": {
       "score": 4.6,
@@ -31713,7 +31713,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T17:16:23Z"
+      "scanned_at": "2026-12-31T19:43:45Z"
     },
     "gleanwork/remote-mcp-server": {
       "score": 3.6,
@@ -32481,7 +32481,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-30T16:52:12Z"
+      "scanned_at": "2026-12-31T19:42:05Z"
     },
     "piercelamb/deep-project": {
       "score": 2.9,
@@ -32601,7 +32601,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-26T08:33:21Z"
+      "scanned_at": "2026-12-31T19:32:07Z"
     },
     "superagents-lab/search1api-mcp": {
       "score": 4.5,
@@ -32913,7 +32913,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-27T11:02:34Z"
+      "scanned_at": "2026-12-31T19:34:26Z"
     },
     "backnotprop/plannotator": {
       "score": 5.5,
@@ -33663,7 +33663,7 @@
       "scanned_at": "2026-12-21T16:40:07Z"
     },
     "freema/mcp-jira-stdio": {
-      "score": 6.5,
+      "score": 6.2,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
@@ -33682,9 +33682,9 @@
         "Security-Policy": 10,
         "Signed-Releases": -1,
         "Token-Permissions": 9,
-        "Vulnerabilities": 10
+        "Vulnerabilities": 7
       },
-      "scanned_at": "2026-12-27T17:45:15Z"
+      "scanned_at": "2026-12-31T19:34:57Z"
     },
     "nagisanzenin/engram": {
       "score": 2.5,
@@ -35885,7 +35885,7 @@
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
-        "CI-Tests": 7,
+        "CI-Tests": 8,
         "CII-Best-Practices": 0,
         "Code-Review": 3,
         "Contributors": 0,
@@ -35902,7 +35902,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-14T09:11:43Z"
+      "scanned_at": "2026-12-31T19:27:25Z"
     },
     "aipoch/open-science": {
       "score": 6.1,
@@ -36838,7 +36838,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 7
       },
-      "scanned_at": "2026-12-30T22:55:36Z"
+      "scanned_at": "2026-12-31T19:44:24Z"
     },
     "AGI-comming/functional-skill-creator": {
       "score": 3.9,
@@ -38031,14 +38031,14 @@
         "License": 10,
         "Maintained": 10,
         "Packaging": 10,
-        "Pinned-Dependencies": 4,
+        "Pinned-Dependencies": 3,
         "SAST": 0,
         "Security-Policy": 0,
         "Signed-Releases": 0,
         "Token-Permissions": 10,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-29T12:10:05Z"
+      "scanned_at": "2026-12-31T19:38:19Z"
     },
     "zhongweili/nanobanana-mcp-server": {
       "score": 4.8,
@@ -38929,7 +38929,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-26T20:14:51Z"
+      "scanned_at": "2026-12-31T19:33:05Z"
     },
     "motherduckdb/mcp-server-motherduck": {
       "score": 2.9,
@@ -39337,7 +39337,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-22T13:34:07Z"
+      "scanned_at": "2026-12-31T19:29:54Z"
     },
     "nowork-studio/notfair-plugin": {
       "score": 6.7,
@@ -40493,7 +40493,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 9
       },
-      "scanned_at": "2026-12-30T17:08:08Z"
+      "scanned_at": "2026-12-31T19:43:13Z"
     },
     "houtini-ai/fanout-mcp": {
       "score": 4.3,
@@ -40517,7 +40517,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-27T21:50:04Z"
+      "scanned_at": "2026-12-31T19:35:54Z"
     },
     "huggingface/speech-to-speech": {
       "score": 6.6,
@@ -41407,7 +41407,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-25T10:01:02Z"
+      "scanned_at": "2026-12-31T19:31:11Z"
     },
     "zenstory-ai/video-recap-skills": {
       "score": 6.1,
@@ -41527,7 +41527,7 @@
         "Token-Permissions": 0,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-25T22:08:03Z"
+      "scanned_at": "2026-12-31T19:31:32Z"
     },
     "isjiamu/gzh-design-skill": {
       "score": 3.3,
@@ -41698,7 +41698,7 @@
       "scanned_at": "2026-12-21T23:38:18Z"
     },
     "irinabuht12-oss/google-ads-meta-ads-mcp": {
-      "score": 3.0,
+      "score": 2.9,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 0,
@@ -41710,7 +41710,7 @@
         "Dependency-Update-Tool": 0,
         "Fuzzing": 0,
         "License": 10,
-        "Maintained": 3,
+        "Maintained": 2,
         "Packaging": -1,
         "Pinned-Dependencies": -1,
         "SAST": 0,
@@ -41719,7 +41719,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-24T08:34:50Z"
+      "scanned_at": "2026-12-31T19:30:42Z"
     },
     "WYRE-AI/itglue-mcp": {
       "score": 5.7,
@@ -41961,7 +41961,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 10
       },
-      "scanned_at": "2026-12-31T03:28:21Z"
+      "scanned_at": "2026-12-31T19:45:51Z"
     },
     "SylphxAI/anymd": {
       "score": 5.4,
@@ -42803,7 +42803,7 @@
         "Token-Permissions": -1,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-28T09:19:32Z"
+      "scanned_at": "2026-12-31T19:37:01Z"
     },
     "CopilotKit/OpenBot": {
       "score": 6.2,
@@ -43217,13 +43217,13 @@
       "scan_failed_at": "2026-12-26T23:30:03Z"
     },
     "cathrynlavery/diagram-design": {
-      "score": 7.4,
+      "score": 7.3,
       "checks": {
         "Binary-Artifacts": 10,
-        "Branch-Protection": 3,
+        "Branch-Protection": 8,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 2,
+        "Code-Review": 4,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 10,
@@ -43234,11 +43234,11 @@
         "Pinned-Dependencies": 10,
         "SAST": 0,
         "Security-Policy": 10,
-        "Signed-Releases": -1,
+        "Signed-Releases": 0,
         "Token-Permissions": 10,
-        "Vulnerabilities": 10
+        "Vulnerabilities": 9
       },
-      "scanned_at": "2026-12-19T14:01:52Z"
+      "scanned_at": "2026-12-31T19:28:26Z"
     },
     "google/mantis": {
       "score": 8.2,
@@ -44108,13 +44108,13 @@
       "scanned_at": "2026-12-29T20:01:47Z"
     },
     "amosblomqvist/learnharness": {
-      "score": 4.3,
+      "score": 4.9,
       "checks": {
         "Binary-Artifacts": 10,
         "Branch-Protection": 3,
         "CI-Tests": 10,
         "CII-Best-Practices": 0,
-        "Code-Review": 0,
+        "Code-Review": 8,
         "Contributors": 10,
         "Dangerous-Workflow": 10,
         "Dependency-Update-Tool": 0,
@@ -44129,7 +44129,7 @@
         "Token-Permissions": 10,
         "Vulnerabilities": 0
       },
-      "scanned_at": "2026-12-28T09:33:22Z"
+      "scanned_at": "2026-12-31T19:37:27Z"
     },
     "rociiu/talorys": {
       "score": 6.9,
