@@ -8357,6 +8357,10 @@ def main() -> None:
                 "coverage_grade": r.get("coverage_grade", "D"),
                 "signal_coverage": r.get("signal_coverage"),
                 "signal_types": r.get("signal_types"),
+                # Must be published: a row this run doesn't recheck comes back from
+                # data.json, and the §5.1 warning reads this. Without it every boot
+                # refresh cleared "Needs review" on archived repos (2026-12-31).
+                "archived": r.get("archived"),
                 "listing_status": r.get("listing_status", "listed"),
                 "display_listing_status": r.get("display_listing_status", r.get("listing_status", "listed")),
                 "display_status_label": r.get("display_status_label", r.get("display_listing_status", r.get("listing_status", "listed")).replace("_", " ").title()),
