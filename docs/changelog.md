@@ -1370,6 +1370,13 @@ bottom of the main section. Record new milestones here, not in `CLAUDE.md`.
     all 173 pages with non-Google search visits indexable; /about/, the
     December post, metrics.json and hosts.csv 200; sitemap 2,449 URLs.
   - Pruned pages leave the sitemap on 2027-02-01 (`SEO_PRUNE_SITEMAP_UNTIL`).
+- **Admin sign-in #437, DEPLOYED 2026-12-31** (18:06 UTC, 7cc5d2ac @ 010a9d1f;
+  owner, in the hv_marketing session: "Yes, fix and deploy"). `/admin` opens only
+  for the owner's GitHub account, matched on provider + numeric id
+  (`HVT_ADMIN_GITHUB_IDS`), and is `no-store` and `noindex`; everyone else gets a
+  404. predeploy_check OK (roster 1,817, live 1,817), no refresh running. Live:
+  404 on the apex, www and Railway hosts and with a forged session. Roll back
+  only with the route blocked some other way.
 
 ## Entries recorded only in the old AGENTS.md
 
