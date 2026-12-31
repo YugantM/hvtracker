@@ -1377,6 +1377,16 @@ bottom of the main section. Record new milestones here, not in `CLAUDE.md`.
   404. predeploy_check OK (roster 1,817, live 1,817), no refresh running. Live:
   404 on the apex, www and Railway hosts and with a forged session. Roll back
   only with the route blocked some other way.
+- **Four listings from the `/submit` queue, DEPLOYED 2026-12-31 18:31 UTC**
+  (9dd00888 @ 1000ccd6, #438; owner, in the hv_marketing session: "Merge and
+  deploy"). First review of that queue: StarNet, Skillware, Nubase and Arcmira
+  MCP (docs/research/submission-review-2026-12-31.md). predeploy_check OK (roster
+  1,821, live 1,817), no refresh running. The boot `repair-commits` render left
+  the four provisional with no other rank changed; the 20:00 UTC batch scored
+  them (render 20:07 UTC): Skillware #660 (62.5 C), StarNet #1,377 (23.5 D),
+  Arcmira MCP #1,380 (22.5 D), Nubase #1,384 (20.4 D), scores exactly as gated.
+  Board 1,787, no pending rows, invariants [], package failures only
+  `AynOps/AynOps`. No Scorecard results for the four yet.
 
 ## Entries recorded only in the old AGENTS.md
 
