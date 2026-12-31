@@ -55,6 +55,11 @@ GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "")
 BASE_URL = os.environ.get("HVT_BASE_URL", "")  # e.g. https://hvtracker.net
 
+# Who may open /admin: GitHub's numeric account ids, comma-separated. The
+# default is the owner, @YugantM.
+ADMIN_GITHUB_IDS = frozenset(
+    i.strip() for i in os.environ.get("HVT_ADMIN_GITHUB_IDS", "27622259").split(",") if i.strip())
+
 
 # ---------------------------------------------------------------- signing ---
 
@@ -106,6 +111,17 @@ def current_user(request: Request) -> dict | None:
     if not db.enabled():
         return None
     return db.get_user(int(data["uid"]))
+
+
+def is_admin(user: dict | None) -> bool:
+    """True only for the owner's GitHub account.
+
+    Matches on provider + provider_id, never on login or email: a password
+    signup picks its own, unverified, so both can be made to look like the
+    owner's.
+    """
+    return bool(user) and user.get("provider") == "github" \
+        and str(user.get("provider_id")) in ADMIN_GITHUB_IDS
 
 
 def _base_url(request: Request) -> str:
