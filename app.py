@@ -1889,9 +1889,15 @@ def _queue_table_html(title: str, rows: list[dict], empty_copy: str) -> str:
     return f"<h2>{escape(title)}</h2>" + "".join(items)
 
 
-@app.get("/admin", response_class=HTMLResponse)
+@app.get("/admin", response_class=HTMLResponse, include_in_schema=False)
 @app.get("/admin/", response_class=HTMLResponse, include_in_schema=False)
-def admin_panel():
+def admin_panel(request: Request):
+    # The queue holds submitters' contact emails. Everyone but the owner gets
+    # the same 404 as an unknown URL, and nothing here may be cached: the
+    # default for a trailing-slash page is a public CDN cache header.
+    no_store = {"Cache-Control": "private, no-store"}
+    if not _auth.is_admin(_auth.current_user(request)):
+        return JSONResponse({"detail": "Not Found"}, status_code=404, headers=no_store)
     submissions = db.list_queue("submissions", status="pending")
     corrections = db.list_queue("corrections", status="pending")
     queue_note = (
@@ -1909,14 +1915,15 @@ def admin_panel():
         + _queue_table_html("Pending submissions", submissions, "No pending submissions.")
         + _queue_table_html("Pending corrections", corrections, "No pending corrections.")
     )
-    return _marketing_page(
+    return HTMLResponse(_marketing_page(
         "Admin queue — HVTracker",
         "Admin queue",
         "Review pending submissions and corrections.",
         body,
         description="HVTracker moderation queue for pending submissions and corrections.",
         path="/admin/",
-    )
+        noindex=True,
+    ), headers=no_store)
 
 
 @app.get("/submit", response_class=HTMLResponse)
